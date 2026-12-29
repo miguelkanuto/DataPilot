@@ -2,15 +2,18 @@
 
 Painel de vendas em Python que também conversa: você pergunta em português e um agente de IA responde com métricas calculadas pelo código. **O Python calcula, a IA só explica.**
 
-![Painel](prints/painel.png)
+![Painel](data-pilot/prints/painel.png)
+
+![Conversa](data-pilot/prints/conversa.png)
 
 ## Dados
-`data/sales.csv` é uma amostra de 30 pedidos de uma loja, referentes a 2025.
+`data-pilot/data/sales.csv` é uma amostra de 30 pedidos de uma loja, referentes a 2025.
 
-A limpeza (`src/dados.py`) remove espaços, padroniza o status, trata a data inválida, remove duplicados por `pedido_id`, cria a coluna `receita` e salva `data/sales_limpo.csv` com `;` como separador e vírgula decimal.
+A limpeza (`data-pilot/src/dados.py`) remove espaços, padroniza o status, trata a data inválida, remove duplicados por `pedido_id`, cria a coluna `receita` e salva `data-pilot/data/sales_limpo.csv` com `;` como separador e vírgula decimal.
 
 ## Como rodar
 ```bash
+cd data-pilot
 python -m venv .venv
 .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
@@ -39,4 +42,4 @@ As métricas consideram pedidos concluídos, exceto a taxa de cancelamento, que 
 - Métrica nova: receita média por cliente.
 - Gráfico novo: cinco cidades que mais vendem.
 - Intenções novas no chat, com filtro por período e categoria.
-- README com print do painel.
+- README com prints do painel e da conversa.
